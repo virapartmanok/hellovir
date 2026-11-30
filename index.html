@@ -97,13 +97,13 @@ html.xmas .santa-hat{display:block}
 nav{display:flex;gap:6px;align-items:center}nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;transition:background-color .2s ease,color .2s ease}
 nav a:hover{background:var(--sand)}nav a.cta{background:var(--sea);color:#fff}
 .burger{display:none;background:none;border:0;font-size:26px;color:var(--ink);cursor:pointer}
-.hero{min-height:92vh;min-height:92svh;display:flex;align-items:center;color:#fff;padding:130px 0 90px;position:relative;overflow:hidden;
-background:linear-gradient(180deg,rgba(4,40,60,.38),rgba(4,40,60,.74)),url('torony_borito.jpg') center 45%/cover no-repeat}
-@media(max-width:768px){.hero{min-height:88svh;padding:115px 0 70px;background:linear-gradient(180deg,rgba(4,40,60,.35),rgba(4,40,60,.72)),url('sunset_mobil.jpg') center/cover no-repeat}}
+.hero{min-height:92vh;min-height:92svh;display:flex;align-items:center;color:#fff;padding:130px 0 90px;position:relative;overflow:hidden;background-color:#04121e;
+background-image:linear-gradient(180deg,rgba(4,40,60,.38),rgba(4,40,60,.74)),url('torony_borito.jpg');background-position:center 45%;background-size:cover;background-repeat:no-repeat}
+@media(max-width:768px){.hero{min-height:82svh;padding:110px 0 64px;background-color:#04121e;background-image:linear-gradient(180deg,rgba(4,24,40,.35) 0%,rgba(4,20,34,.68) 62%,#04121e 100%),url('sunset_mobil.jpg');background-position:center 60px;background-size:125% auto;background-repeat:no-repeat}}
 
 /* Karácsonyi időszak (dec. 1 – dec. 31) borítóképek */
-html.xmas .hero{background:linear-gradient(180deg,rgba(4,20,36,.44),rgba(4,16,30,.76)),url('karacsony.jpg') center 55%/cover no-repeat}
-@media(max-width:768px){html.xmas .hero{background:linear-gradient(180deg,rgba(4,18,32,.50),rgba(4,14,26,.80)),url('karacsony2.jpg') 42% center/cover no-repeat}}
+html.xmas .hero{background-color:#04101d;background-image:linear-gradient(180deg,rgba(4,20,36,.44),rgba(4,16,30,.76)),url('karacsony.jpg');background-position:center 55%;background-size:cover;background-repeat:no-repeat}
+@media(max-width:768px){html.xmas .hero{background-color:#04101d;background-image:linear-gradient(180deg,rgba(4,18,32,.46) 0%,rgba(4,16,29,.76) 60%,#04101d 100%),url('karacsony2.jpg');background-position:44% 64px;background-size:128% auto;background-repeat:no-repeat}}
 #snowCanvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 html.xmas #snowCanvas{display:block}
 
@@ -115,8 +115,8 @@ html.xmas .hero-grid{display:grid;gap:28px;align-items:center;grid-template-colu
 .hero h1{font-size:clamp(34px,6vw,64px);max-width:18ch}
 .hero p{font-size:clamp(17px,2vw,21px);max-width:52ch;margin:0 0 30px}.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
 
-/* Karácsonyi "Ajándékozz nyaralást" notesz-kártya – letisztult, elegáns betűtípussal */
-.xmas-note{display:none;position:relative;text-decoration:none;background:linear-gradient(165deg,#fffef9 0%,#f5ece0 100%);color:#16303d;padding:24px 24px 22px;border-radius:18px;border:1.5px solid rgba(201,162,92,.55);box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 0 0 3px rgba(255,255,255,.75);transform:rotate(-1.5deg);transition:transform .28s ease,box-shadow .28s ease;max-width:345px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+/* Karácsonyi "Ajándékozz nyaralást" notesz-kártya */
+.xmas-note{display:none;position:relative;text-decoration:none;background:linear-gradient(165deg,#fffef9 0%,#f5ece0 100%);color:#16303d;padding:24px 24px 22px;border-radius:18px;border:1.5px solid rgba(201,162,92,.55);box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 0 0 3px rgba(255,255,255,.75);transform:rotate(-1.5deg);transition:transform .28s ease,box-shadow .28s ease;max-width:345px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
 html.xmas .xmas-note{display:block}
 .xmas-note:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 24px 52px rgba(0,0,0,.46),inset 0 0 0 3px rgba(255,255,255,.9)}
 .xmas-note::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:64px;height:18px;border-radius:4px;background:rgba(196,43,43,.88);box-shadow:0 2px 6px rgba(0,0,0,.22)}
@@ -200,6 +200,16 @@ a.card-link:hover{border-color:var(--tq)}
 .contact{display:grid;gap:36px;grid-template-columns:1.3fr 1fr}@media(max-width:860px){.contact{grid-template-columns:1fr}}
 form{background:var(--card);border-radius:22px;padding:26px;box-shadow:var(--sh);border:1px solid var(--line);display:grid;gap:14px;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
 form .full{grid-column:1/-1}@media(max-width:560px){form{grid-template-columns:1fr}}
+.fmodes{display:flex;gap:8px;padding:5px;border-radius:14px;background:var(--sand);border:1px solid var(--line)}
+.fmodes button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;transition:all .2s ease}
+.fmodes button[aria-pressed=true]{background:var(--sea);color:#fff;box-shadow:0 4px 12px rgba(11,93,138,.22)}
+.vbox{display:none;border:2px solid #d4a34a;background:linear-gradient(135deg,rgba(212,163,74,.14),rgba(31,181,176,.08));border-radius:16px;padding:16px 18px}
+.vbox b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.vbox p{margin:0;font-size:14px;color:var(--mute)}
+form.vmode .bk-only{display:none!important}
+form.vmode .v-only{display:grid!important}
+form.vmode .vbox{display:block!important}
+.v-only{display:none}
 label{font-size:14px;font-weight:600;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s ease,box-shadow .2s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--tq);box-shadow:0 0 0 3px rgba(31,181,176,.18);outline:none}
@@ -343,11 +353,11 @@ html:not([lang=hu]) .warn{display:flex}
 </div>
 </div>
 
-<a class="xmas-note" href="#kapcsolat">
+<a class="xmas-note" href="#kapcsolat" onclick="setFormMode('utalvany')">
   <span class="xn-badge">🎁 Ünnepi ajándékötlet</span>
   <h3>Ajándékozz nyaralást!</h3>
   <p>Lepd meg szeretteidet egy felejthetetlen vir-szigeti pihenéssel! Kérj egyedi ajánlatot vagy ajándékutalványt a Kapcsolat menüben.</p>
-  <span class="xn-cta">Ajánlatkérés →</span>
+  <span class="xn-cta">Ajándékutalvány igénylése →</span>
 </a>
 </div>
 </div></section>
@@ -427,20 +437,29 @@ html:not([lang=hu]) .warn{display:flex}
 </div></section>
 
 <section class="alt" id="kapcsolat"><div class="wrap">
-<h2>Kapcsolat és ajánlatkérés</h2><p class="lead">Add meg az utazás adatait, és hamarosan jelentkezünk.</p>
+<h2>Kapcsolat és ajánlatkérés</h2><p class="lead">Add meg az utazás adatait, vagy igényelj névre szóló ajándékutalványt, és hamarosan jelentkezünk.</p>
 <div class="contact">
 <form id="f">
+<div class="full fmodes" role="group" aria-label="Igénylés típusa">
+  <button type="button" id="mBook" aria-pressed="true" onclick="setFormMode('foglalas')">🏠 Apartman foglalás</button>
+  <button type="button" id="mVouch" aria-pressed="false" onclick="setFormMode('utalvany')">🎁 Ajándékutalvány</button>
+</div>
 <div class="full warn"><span>⚠️</span><span>A telefonos egyeztetés kizárólag magyar nyelven érhető el. Kérjük, érdeklődjenek emailben – megértésüket köszönjük.</span></div>
+<div class="full vbox">
+  <b>🎁 HelloVir Ajándékutalvány</b>
+  <p>Add meg, milyen értékben (€) szeretnél ajándékutalványt vásárolni – a fizetési részleteket és a nyomtatható utalványt emailben küldjük el.</p>
+</div>
 <label>Név<input name="nev" required autocomplete="name"></label>
 <label>Email cím<input type="email" name="email" required autocomplete="email"></label>
 <label>Telefonszám<input type="tel" name="tel" autocomplete="tel"></label>
-<label>Apartman<select name="apt" id="aptSel"></select></label>
-<label>Érkezés<input type="date" name="erk" required></label>
-<label>Távozás<input type="date" name="tav" required></label>
-<label>Vendégek száma<input type="number" name="fo" min="1" max="24" value="2"></label>
+<label class="v-only">Utalvány összege (€)<input type="number" name="v_eur" min="50" step="10" placeholder="pl. 200"></label>
+<label class="bk-only">Apartman<select name="apt" id="aptSel"></select></label>
+<label class="bk-only">Érkezés<input type="date" name="erk" required></label>
+<label class="bk-only">Távozás<input type="date" name="tav" required></label>
+<label class="bk-only">Vendégek száma<input type="number" name="fo" min="1" max="24" value="2"></label>
 <label class="full">Üzenet<textarea name="uz" rows="4"></textarea></label>
-<div class="full tbox"><b class="tt tx" id="tbT"></b><p class="tx" id="tbD"></p><ul class="tx" id="tbL"></ul><small class="tx" id="tbN"></small></div>
-<div class="full est" id="est"></div>
+<div class="full tbox bk-only"><b class="tt tx" id="tbT"></b><p class="tx" id="tbD"></p><ul class="tx" id="tbL"></ul><small class="tx" id="tbN"></small></div>
+<div class="full est bk-only" id="est"></div>
 <div class="full msg" id="msg"><span class="msg-ico">✈️</span><span id="msgTxt"></span></div>
 <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="full priv">A megadott adataidat kizárólag a foglalás egyeztetéséhez használjuk fel.</p>
@@ -531,8 +550,19 @@ const BK={};
 function setBK(src){APTS.forEach(a=>{BK[a.id]=[];const g=(src||{})[a.id]||{};[["fizetve","r"],["fuggoben","y"]].forEach(([k,st])=>(g[k]||[]).forEach(r=>{const x=pTs(r[0]),y=pTs(r[1]);if(y>x)BK[a.id].push({s:x,e:y,st})}))})}
 setBK(API?{}:FG);
 const MN=["","","","","","Május","Június","Július","Augusztus","Szeptember"],YEAR=2027;
-let cur="viric1",sIdx={viric1:0,viric3:0,horizont:0,harmonia:0},lbApt=null,selA=null,selD=null,selMsg=0;
+let cur="viric1",sIdx={viric1:0,viric3:0,horizont:0,harmonia:0},lbApt=null,selA=null,selD=null,selMsg=0,fMode="foglalas";
 const roundDep=total=>Math.round((total*0.30)/10)*10;
+
+function setFormMode(m){
+fMode=m==="utalvany"?"utalvany":"foglalas";
+const fm=document.getElementById("f"),isV=fMode==="utalvany";
+fm.classList.toggle("vmode",isV);
+document.getElementById("mBook").setAttribute("aria-pressed",!isV);
+document.getElementById("mVouch").setAttribute("aria-pressed",isV);
+fm.erk.required=!isV;fm.tav.required=!isV;fm.v_eur.required=isV;
+const sb=document.getElementById("subBtn");
+sb.textContent=tr(isV?"Ajándékutalvány igénylése":"Ajánlatkérés küldése");
+}
 
 const preCache={};
 function preload(src){if(!src||preCache[src])return;const im=new Image();im.src=src;preCache[src]=im}
@@ -709,7 +739,7 @@ else if(selA===null)s=SELT.hint[i];
 else if(selD===null)s=SELT.from[i]+": "+fmtD(selA)+" – "+SELT.pickD[i];
 else{const n=Math.round((selD-selA)/864e5);s=SELT.sel[i]+": "+fmtD(selA)+" – "+fmtD(selD)+" ("+n+" "+SELT.nt[i]+")"+(n%7?" – "+SELT.odd[i]:"")+" – "+SELT.ok[i]+"."}
 tx.textContent=s;cl.style.display=selA===null?"none":""}
-function fillForm(){const f=document.getElementById("f");f.apt.value=cur;f.erk.value=ymd(selA);f.tav.value=ymd(selD);est()}
+function fillForm(){const f=document.getElementById("f");setFormMode("foglalas");f.apt.value=cur;f.erk.value=ymd(selA);f.tav.value=ymd(selD);est()}
 function onDay(t){
 selMsg=0;
 if(selA!==null&&selD===null&&t===selA)selA=null;
@@ -733,43 +763,56 @@ for(let d=1;d<=days;d++){const t=new Date(YEAR,m-1,d).getTime(),pr=new Date(YEAR
 h+="</div></div>"}
 document.getElementById("months").innerHTML=h;paintSel();apply()}
 document.getElementById("tabs").onclick=e=>{const t=e.target.closest(".tab");if(t){cur=t.dataset.id;selA=selD=null;selMsg=0;render()}};
-function pick(id){document.getElementById("aptSel").value=id;if(selA!==null&&selD!==null&&id===cur)fillForm();document.getElementById("kapcsolat").scrollIntoView();est()}
+function pick(id){setFormMode("foglalas");document.getElementById("aptSel").value=id;if(selA!==null&&selD!==null&&id===cur)fillForm();document.getElementById("kapcsolat").scrollIntoView();est()}
 document.getElementById("calBtn").onclick=()=>pick(cur);
-document.getElementById("f").onsubmit=e=>{e.preventDefault();openTerms()};
+document.getElementById("f").onsubmit=e=>{e.preventDefault();if(fMode==="utalvany"){API?sendApi():sendMail()}else{openTerms()}};
 let lastMsg=null;
 function showMsg(arr){lastMsg=arr;const m=document.getElementById("msg"),mt=document.getElementById("msgTxt");mt.textContent=arr[li+1];m.classList.remove("show");void m.offsetWidth;m.classList.add("show")}
-function burst(){const btn=document.getElementById("subBtn"),r=btn.getBoundingClientRect(),fl=document.createElement("div");fl.className="plane-burst";fl.textContent="✈️";fl.style.left=(r.left+r.width/2-16)+"px";fl.style.top=(r.top-10)+"px";document.body.appendChild(fl);setTimeout(()=>fl.remove(),950)}
+function burst(){const btn=document.getElementById("subBtn"),r=btn.getBoundingClientRect(),fl=document.createElement("div");fl.className="plane-burst";fl.textContent=fMode==="utalvany"?"🎁":"✈️";fl.style.left=(r.left+r.width/2-16)+"px";fl.style.top=(r.top-10)+"px";document.body.appendChild(fl);setTimeout(()=>fl.remove(),950)}
 const AM={
 snd:["Küldés…","Sending…","Wird gesendet…"],
 ok:["Köszönjük! A kérésedet megkaptuk, az időpontot függőben tartjuk. Hamarosan emailben jelentkezünk az előleg részleteivel.","Thank you! We have received your request and are holding the dates. We will email you shortly with the deposit details.","Vielen Dank! Wir haben Ihre Anfrage erhalten und halten die Termine vorläufig frei. Wir melden uns in Kürze per E-Mail mit den Details zur Anzahlung."],
+vok:["Köszönjük! Az ajándékutalvány-igénylésedet megkaptuk. Hamarosan emailben jelentkezünk a részletekkel!","Thank you! We have received your gift voucher request. We will email you shortly with the details!","Vielen Dank! Wir haben Ihre Gutscheinanfrage erhalten. Wir melden uns in Kürze per E-Mail mit allen Details!"],
 conf:["Sajnos erre az időszakra időközben más kérés érkezett. Kérjük, válassz másik időpontot a naptárban.","Unfortunately another request has just come in for these dates. Please choose other dates in the calendar.","Leider ist für diesen Zeitraum soeben eine andere Anfrage eingegangen. Bitte wählen Sie andere Termine im Kalender."],
 lim:["Ezzel az email-címmel már több függőben lévő kérés van. Kérjük, írj nekünk közvetlenül az info@hellovir.com címre.","There are already several pending requests with this email address. Please write to us directly at info@hellovir.com.","Mit dieser E-Mail-Adresse liegen bereits mehrere offene Anfragen vor. Bitte schreiben Sie uns direkt an info@hellovir.com."]};
 async function sendApi(){
 const fm=document.getElementById("f"),f=new FormData(fm),btn=document.getElementById("subBtn");
 if(f.get("web"))return;
-const q=quote(),a=APTS.find(x=>x.id===f.get("apt"));
 showMsg(AM.snd);btn.classList.add("sending");btn.disabled=true;
 const logoUrl=new URL("logo.png",location.href).href;
-const payload={apt:a.id,erk:f.get("erk"),tav:f.get("tav"),nev:f.get("nev"),email:f.get("email"),tel:f.get("tel"),fo:+f.get("fo"),uz:f.get("uz"),lang:lang,total:q&&q.total?q.total:null,deposit:q&&q.total?roundDep(q.total):null,logo:logoUrl,elfogadva:true};
+let payload;
+if(fMode==="utalvany"){
+payload={type:"utalvany",nev:f.get("nev"),email:f.get("email"),tel:f.get("tel"),amount:+f.get("v_eur"),uz:f.get("uz"),lang:lang,logo:logoUrl};
+}else{
+const q=quote(),a=APTS.find(x=>x.id===f.get("apt"));
+payload={type:"foglalas",apt:a.id,erk:f.get("erk"),tav:f.get("tav"),nev:f.get("nev"),email:f.get("email"),tel:f.get("tel"),fo:+f.get("fo"),uz:f.get("uz"),lang:lang,total:q&&q.total?q.total:null,deposit:q&&q.total?roundDep(q.total):null,logo:logoUrl,elfogadva:true};
+}
 try{
 const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);
 const r=await fetch(API,{method:"POST",body:JSON.stringify(payload),signal:c.signal});clearTimeout(tm);
 const j=await r.json();
-if(j.ok){showMsg(AM.ok);burst();fm.reset();selA=selD=null;paintSel();renderSel();est();loadBK()}
+if(j.ok){showMsg(fMode==="utalvany"?AM.vok:AM.ok);burst();fm.reset();if(fMode!=="utalvany"){selA=selD=null;paintSel();renderSel();est();loadBK()}}
 else if(j.error==="conflict"){showMsg(AM.conf);loadBK()}
 else if(j.error==="limit")showMsg(AM.lim);
 else throw new Error(j.error||"err")
 }catch(_){btn.classList.remove("sending");btn.disabled=false;sendMail();return}
 btn.classList.remove("sending");btn.disabled=false}
 function sendMail(){
-const f=new FormData(document.getElementById("f")),a=APTS.find(x=>x.id===f.get("apt")),q=quote();
+const f=new FormData(document.getElementById("f")),btn=document.getElementById("subBtn");
+let subj,body;
+if(fMode==="utalvany"){
+subj="Ajándékutalvány igénylés – "+f.get("v_eur")+" €";
+body=`Típus: Ajándékutalvány\nNév: ${f.get("nev")}\nEmail: ${f.get("email")}\nTelefon: ${f.get("tel")}\nKért összeg: ${f.get("v_eur")} €\nVendég nyelve: ${lang.toUpperCase()}\n\n${f.get("uz")}`;
+}else{
+const a=APTS.find(x=>x.id===f.get("apt")),q=quote();
 const depTxt=q&&q.total?`kb. ${roundDep(q.total)} €`:`a teljes ár kb. 30%-a`;
-const body=`Név: ${f.get("nev")}\nEmail: ${f.get("email")}\nTelefon: ${f.get("tel")}\nApartman: ${a.name}\nÉrkezés: ${f.get("erk")}\nTávozás: ${f.get("tav")}\nVendégek: ${f.get("fo")}\nBecsült ár: ${est()}\nVendég nyelve: ${lang.toUpperCase()}\nFeltételek: elfogadva (előleg: ${depTxt}, lemondási feltételek)\n\n${f.get("uz")}`;
-const btn=document.getElementById("subBtn");
+subj="Ajánlatkérés – "+a.name;
+body=`Név: ${f.get("nev")}\nEmail: ${f.get("email")}\nTelefon: ${f.get("tel")}\nApartman: ${a.name}\nÉrkezés: ${f.get("erk")}\nTávozás: ${f.get("tav")}\nVendégek: ${f.get("fo")}\nBecsült ár: ${est()}\nVendég nyelve: ${lang.toUpperCase()}\nFeltételek: elfogadva (előleg: ${depTxt}, lemondási feltételek)\n\n${f.get("uz")}`;
+}
 showMsg(MSG);burst();
 btn.classList.add("sending");
 setTimeout(()=>btn.classList.remove("sending"),1400);
-setTimeout(()=>{location.href="mailto:info@hellovir.com?subject="+encodeURIComponent("Ajánlatkérés – "+a.name)+"&body="+encodeURIComponent(body)},650);
+setTimeout(()=>{location.href="mailto:info@hellovir.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body)},650);
 }
 function openTerms(){renderTerms();document.getElementById("tOk").checked=false;document.getElementById("tYes").disabled=true;document.getElementById("terms").classList.add("show");document.body.style.overflow="hidden";document.getElementById("tOk").focus()}
 function closeTerms(){document.getElementById("terms").classList.remove("show");document.body.style.overflow=""}
@@ -794,7 +837,14 @@ const D={
 [`🎁 Ünnepi ajándékötlet`]:[`🎁 Holiday gift idea`,`🎁 Geschenkidee zu Weihnachten`],
 [`Ajándékozz nyaralást!`]:[`Gift a holiday!`,`Urlaub verschenken!`],
 [`Lepd meg szeretteidet egy felejthetetlen vir-szigeti pihenéssel! Kérj egyedi ajánlatot vagy ajándékutalványt a Kapcsolat menüben.`]:[`Surprise your loved ones with an unforgettable getaway on Vir Island! Request a custom quote or gift voucher in the Contact section.`,`Überraschen Sie Ihre Liebsten mit einem unvergesslichen Urlaub auf der Insel Vir! Fordern Sie ein individuelles Angebot oder einen Gutschein an.`],
-[`Ajánlatkérés →`]:[`Request a quote →`,`Angebot anfragen →`],
+[`Ajándékutalvány igénylése →`]:[`Request a gift voucher →`,`Gutschein anfragen →`],
+[`🏠 Apartman foglalás`]:[`🏠 Apartment booking`,`🏠 Apartment-Buchung`],
+[`🎁 Ajándékutalvány`]:[`🎁 Gift voucher`,`🎁 Geschenkgutschein`],
+[`🎁 HelloVir Ajándékutalvány`]:[`🎁 HelloVir Gift Voucher`,`🎁 HelloVir Geschenkgutschein`],
+[`Add meg, milyen értékben (€) szeretnél ajándékutalványt vásárolni – a fizetési részleteket és a nyomtatható utalványt emailben küldjük el.`]:[`Enter the amount (€) you would like to purchase – we will send the payment details and printable voucher by email.`,`Geben Sie den gewünschten Betrag (€) an – die Zahlungsdetails und den druckbaren Gutschein senden wir Ihnen per E-Mail.`],
+[`Utalvány összege (€)`]:[`Voucher amount (€)`,`Gutscheinbetrag (€)`],
+[`Ajándékutalvány igénylése`]:[`Request gift voucher`,`Gutschein anfragen`],
+[`Add meg az utazás adatait, vagy igényelj névre szóló ajándékutalványt, és hamarosan jelentkezünk.`]:[`Enter your travel details or request a personalised gift voucher, and we'll get back to you shortly.`,`Geben Sie Ihre Reisedaten an oder fordern Sie einen persönlichen Geschenkgutschein an – wir melden uns in Kürze.`],
 [`Négy apartman közül választhatsz: két kisebb (Viric 1 és Viric 3 – 1000 € / 7 éjszaka) és két nagyobb a Miljkovica apartmanházban (Horizont és Harmónia – 1500 € / 7 éjszaka). Az alap egy 7 éjszakás turnus, az idegenforgalmi adó külön fizetendő. Rövidebb vagy hosszabb tartózkodás esetén egyedi árat egyeztetünk. Az árak tájékoztató jellegűek.`]:[`Choose from four apartments: two smaller ones (Viric 1 and Viric 3 – 1000 € / 7 nights) and two larger ones in the Miljkovica house (Horizont and Harmónia – 1500 € / 7 nights). The standard stay is a 7-night block; tourist tax is payable in addition. For shorter or longer stays, we agree on an individual price. Prices are for guidance only.`,`Wählen Sie aus vier Apartments: zwei kleinere (Viric 1 und Viric 3 – 1000 € / 7 Nächte) und zwei größere im Haus Miljkovica (Horizont und Harmónia – 1500 € / 7 Nächte). Basis ist ein Aufenthalt von 7 Nächten; die Kurtaxe wird zusätzlich erhoben. Bei kürzerem oder längerem Aufenthalt vereinbaren wir einen individuellen Preis. Alle Preise sind Richtwerte.`],
 [`Az árak tájékoztató jellegűek.`]:[`Prices are for guidance only.`,`Alle Preise sind Richtwerte.`],
 [`/ 7 éj (4 főig) + idegenforgalmi adó`]:[`/ 7 nights (up to 4 guests) + tourist tax`,`/ 7 Nächte (bis 4 Pers.) + Kurtaxe`],
@@ -866,7 +916,6 @@ const D={
 [`Homokos Királynő strandja és óváros – kb. 15 perc autóval.`]:[`Queen's Beach (sandy) and the old town – about 15 min by car.`,`Sandstrand „Königinnenstrand“ und Altstadt – ca. 15 Min. mit dem Auto.`],
 [`Tengeri orgona és óváros – kb. 30 perc autóval.`]:[`Sea organ and old town – about 30 min by car.`,`Meeresorgel und Altstadt – ca. 30 Min. mit dem Auto.`],
 [`Kapcsolat és ajánlatkérés`]:[`Contact and enquiry`,`Kontakt und Anfrage`],
-[`Add meg az utazás adatait, és hamarosan jelentkezünk.`]:[`Enter your travel details and we'll get back to you shortly.`,`Geben Sie Ihre Reisedaten an, wir melden uns in Kürze.`],
 [`Név`]:[`Name`,`Name`],[`Email cím`]:[`Email address`,`E-Mail-Adresse`],[`Telefonszám`]:[`Phone number`,`Telefonnummer`],[`Apartman`]:[`Apartment`,`Apartment`],[`Érkezés`]:[`Arrival`,`Anreise`],[`Távozás`]:[`Departure`,`Abreise`],[`Vendégek száma`]:[`Number of guests`,`Anzahl der Gäste`],[`Üzenet`]:[`Message`,`Nachricht`],[`Ajánlatkérés küldése`]:[`Send enquiry`,`Anfrage senden`],
 [`Telefon`]:[`Phone`,`Telefon`],[`Írj nekünk üzenetet`]:[`Send us a message`,`Schreiben Sie uns`],
 [`Vir-sziget, Horvátország`]:[`Vir island, Croatia`,`Insel Vir, Kroatien`],
@@ -917,7 +966,7 @@ const G=[`{n} éjszaka, {g} vendég: 4 főnél több vendég esetén egyedi ára
 function est(){renderTerms();const f=document.getElementById(`f`),el=document.getElementById(`est`),a=APTS.find(x=>x.id===f.apt.value),n=Math.round((new Date(f.tav.value)-new Date(f.erk.value))/864e5);if(!(n>0)){el.style.display=`none`;return ``}const e=E[li+1],g=+f.fo.value,many=a.per4&&g>4,txt=many?G[li+1].replace(`{n}`,n).replace(`{g}`,g):(n%7===0?e[0].replace(`{p}`,(n/7)*a.wk):e[1]).replace(`{n}`,n);el.style.display=`block`;el.textContent=txt+` `+e[2];return txt}
 function apply(){
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-while(n=w.nextNode()){if(n.parentNode.closest(`script,style,option,#msgTxt,#lcap,.scnt,#selTxt,.tx`))continue;if(n._o===undefined)n._o=n.nodeValue;const t=n._o.trim();n.nodeValue=(li>=0&&D[t])?n._o.replace(t,D[t][li]):n._o}
+while(n=w.nextNode()){if(n.parentNode.closest(`script,style,option,#msgTxt,#lcap,.scnt,#selTxt,.tx,#subBtn`))continue;if(n._o===undefined)n._o=n.nodeValue;const t=n._o.trim();n.nodeValue=(li>=0&&D[t])?n._o.replace(t,D[t][li]):n._o}
 document.querySelectorAll(`.d[title]`).forEach(x=>{x.dataset.h=x.dataset.h||x.title;x.title=tr(x.dataset.h)});
 document.documentElement.lang=lang;document.title=tr(`HelloVir Apartments – Vir nyaralás & apartmanok a Vir-szigeten`);
 document.querySelector(`.burger`).setAttribute(`aria-label`,tr(`Menü`));
@@ -925,6 +974,7 @@ document.querySelectorAll(`.lang button`).forEach(b=>b.setAttribute(`aria-presse
 const s=document.getElementById(`aptSel`),v=s.value;s.innerHTML=APTS.map(a=>`<option value="${a.id}">${tr(a.name)} –${tr(a.tag)}</option>`).join(``);s.value=v||`viric1`;
 const mt=document.getElementById(`msgTxt`);if(mt&&mt.textContent&&lastMsg)mt.textContent=lastMsg[li+1];
 if(lbApt)updSlide(lbApt,true);
+setFormMode(fMode);
 renderSel();renderWx();est()}
 document.querySelectorAll(`.lang`).forEach(g=>g.onclick=e=>{const b=e.target.closest(`button`);if(!b)return;lang=b.dataset.l;li=[`hu`,`en`,`de`].indexOf(lang)-1;apply();try{localStorage.setItem(`vl`,lang)}catch(_){}});
 {let sv=``;try{sv=localStorage.getItem(`vl`)||``}catch(_){}sv=sv||(navigator.language||`hu`).slice(0,2);const k=[`hu`,`en`,`de`].indexOf(sv);if(k>0){lang=sv;li=k-1}}
