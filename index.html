@@ -200,7 +200,7 @@ a.card-link:hover{border-color:var(--tq)}
 .contact{display:grid;gap:36px;grid-template-columns:1.3fr 1fr}@media(max-width:860px){.contact{grid-template-columns:1fr}}
 form{background:var(--card);border-radius:22px;padding:26px;box-shadow:var(--sh);border:1px solid var(--line);display:grid;gap:14px;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
 form .full{grid-column:1/-1}@media(max-width:560px){form{grid-template-columns:1fr}}
-.fmodes{display:flex;gap:8px;padding:5px;border-radius:14px;background:var(--sand);border:1px solid var(--line)}
+.fmodes{display:none;gap:8px;padding:5px;border-radius:14px;background:var(--sand);border:1px solid var(--line)} html.xmas .fmodes{display:flex} .xmas-only{display:none} html.xmas .xmas-only{display:block} html.xmas .xmas-hide{display:none}display:flex;gap:8px;padding:5px;border-radius:14px;background:var(--sand);border:1px solid var(--line)}
 .fmodes button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;transition:all .2s ease}
 .fmodes button[aria-pressed=true]{background:var(--sea);color:#fff;box-shadow:0 4px 12px rgba(11,93,138,.22)}
 .vbox{display:none;border:2px solid #d4a34a;background:linear-gradient(135deg,rgba(212,163,74,.14),rgba(31,181,176,.08));border-radius:16px;padding:16px 18px}
@@ -437,7 +437,7 @@ html:not([lang=hu]) .warn{display:flex}
 </div></section>
 
 <section class="alt" id="kapcsolat"><div class="wrap">
-<h2>Kapcsolat és ajánlatkérés</h2><p class="lead">Add meg az utazás adatait, vagy igényelj névre szóló ajándékutalványt, és hamarosan jelentkezünk.</p>
+<h2>Kapcsolat és ajánlatkérés</h2><p class="lead xmas-hide">Add meg az utazás adatait, és hamarosan jelentkezünk.</p> <p class="lead xmas-only">Add meg az utazás adatait, vagy igényelj névre szóló ajándékutalványt, és hamarosan jelentkezünk.</p>
 <div class="contact">
 <form id="f">
 <div class="full fmodes" role="group" aria-label="Igénylés típusa">
@@ -844,7 +844,7 @@ const D={
 [`Add meg, milyen értékben (€) szeretnél ajándékutalványt vásárolni – a fizetési részleteket és a nyomtatható utalványt emailben küldjük el.`]:[`Enter the amount (€) you would like to purchase – we will send the payment details and printable voucher by email.`,`Geben Sie den gewünschten Betrag (€) an – die Zahlungsdetails und den druckbaren Gutschein senden wir Ihnen per E-Mail.`],
 [`Utalvány összege (€)`]:[`Voucher amount (€)`,`Gutscheinbetrag (€)`],
 [`Ajándékutalvány igénylése`]:[`Request gift voucher`,`Gutschein anfragen`],
-[`Add meg az utazás adatait, vagy igényelj névre szóló ajándékutalványt, és hamarosan jelentkezünk.`]:[`Enter your travel details or request a personalised gift voucher, and we'll get back to you shortly.`,`Geben Sie Ihre Reisedaten an oder fordern Sie einen persönlichen Geschenkgutschein an – wir melden uns in Kürze.`],
+[`[`Add meg az utazás adatait, és hamarosan jelentkezünk.`]:[`Enter your travel details and we'll get back to you shortly.`,`Geben Sie Ihre Reisedaten an, wir melden uns in Kürze.`], névre szóló ajándékutalványt, és hamarosan jelentkezünk.`]:[`Enter your travel details or request a personalised gift voucher, and we'll get back to you shortly.`,`Geben Sie Ihre Reisedaten an oder fordern Sie einen persönlichen Geschenkgutschein an – wir melden uns in Kürze.`],
 [`Négy apartman közül választhatsz: két kisebb (Viric 1 és Viric 3 – 1000 € / 7 éjszaka) és két nagyobb a Miljkovica apartmanházban (Horizont és Harmónia – 1500 € / 7 éjszaka). Az alap egy 7 éjszakás turnus, az idegenforgalmi adó külön fizetendő. Rövidebb vagy hosszabb tartózkodás esetén egyedi árat egyeztetünk. Az árak tájékoztató jellegűek.`]:[`Choose from four apartments: two smaller ones (Viric 1 and Viric 3 – 1000 € / 7 nights) and two larger ones in the Miljkovica house (Horizont and Harmónia – 1500 € / 7 nights). The standard stay is a 7-night block; tourist tax is payable in addition. For shorter or longer stays, we agree on an individual price. Prices are for guidance only.`,`Wählen Sie aus vier Apartments: zwei kleinere (Viric 1 und Viric 3 – 1000 € / 7 Nächte) und zwei größere im Haus Miljkovica (Horizont und Harmónia – 1500 € / 7 Nächte). Basis ist ein Aufenthalt von 7 Nächten; die Kurtaxe wird zusätzlich erhoben. Bei kürzerem oder längerem Aufenthalt vereinbaren wir einen individuellen Preis. Alle Preise sind Richtwerte.`],
 [`Az árak tájékoztató jellegűek.`]:[`Prices are for guidance only.`,`Alle Preise sind Richtwerte.`],
 [`/ 7 éj (4 főig) + idegenforgalmi adó`]:[`/ 7 nights (up to 4 guests) + tourist tax`,`/ 7 Nächte (bis 4 Pers.) + Kurtaxe`],
