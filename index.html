@@ -159,7 +159,22 @@ a.card-link:hover{border-color:var(--tq)}
 .cb .desc{min-height:4.8em}
 .price{font-size:22px;font-weight:700;color:var(--sea)}.price small{font-size:13px;color:var(--mute);font-weight:500}
 .pnote{font-size:12.5px;color:var(--mute);font-style:italic;margin-top:-6px!important}
-.feat{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px}.feat li{display:flex;gap:10px;align-items:flex-start}.feat span:first-child{width:22px;text-align:center;flex-shrink:0}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.feat li{display:flex;gap:10px;align-items:center}
+.feat .fico{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat .fico svg{width:20px;height:20px;display:block}
+
+/* Dinamikus ikon animációk (klíma, Wi-Fi, tűz) */
+@keyframes acSpin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+.ico-ac{color:#38bdf8;animation:acSpin 9s linear infinite;filter:drop-shadow(0 0 4px rgba(56,189,248,.45))}
+@keyframes wifiPulse{0%,100%{opacity:.22}45%,65%{opacity:1}}
+.ico-wifi{color:#1fb5b0}
+.ico-wifi .w1{animation:wifiPulse 2.1s ease-in-out infinite 0s}
+.ico-wifi .w2{animation:wifiPulse 2.1s ease-in-out infinite .32s}
+.ico-wifi .w3{animation:wifiPulse 2.1s ease-in-out infinite .64s}
+@keyframes flameDance{0%,100%{transform:scale(1) rotate(-3deg) translateY(0)}33%{transform:scale(1.08,.95) rotate(3deg) translateY(-.6px)}66%{transform:scale(.95,1.09) rotate(-2deg) translateY(-1px)}}
+.ico-fire{transform-origin:50% 85%;animation:flameDance 1.35s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(255,120,30,.55))}
+
 .cb .btn{margin-top:auto;text-align:center}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .tab{padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:all .2s ease}
@@ -197,6 +212,18 @@ a.card-link:hover{border-color:var(--tq)}
 .folder-icon{font-size:48px;margin-bottom:4px}
 .folder-card h3{margin:0;font-size:22px;color:var(--sea)}
 .folder-card p{margin:0;color:var(--mute);font-size:14px}
+
+/* Gyakori kérdések (GYIK / FAQ) */
+.faq-kicker{font-size:13.5px;font-weight:700;color:var(--tq);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:block}
+.faq-list{display:grid;gap:12px;max-width:860px}
+.faq-item{background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden;transition:border-color .22s ease,box-shadow .22s ease}
+.faq-item[open]{border-color:var(--tq)}
+.faq-item summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ink);user-select:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"⌄";font-size:20px;line-height:1;color:var(--sea);transition:transform .25s ease;flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(180deg);color:var(--tq)}
+.faq-ans{padding:0 22px 18px;color:var(--mute);font-size:15px;line-height:1.65;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);padding-top:14px}
+
 .contact{display:grid;gap:36px;grid-template-columns:1.3fr 1fr}@media(max-width:860px){.contact{grid-template-columns:1fr}}
 form{background:var(--card);border-radius:22px;padding:26px;box-shadow:var(--sh);border:1px solid var(--line);display:grid;gap:14px;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
 form .full{grid-column:1/-1}@media(max-width:560px){form{grid-template-columns:1fr}}
@@ -217,8 +244,14 @@ form.vmode .vbox{display:block!important}
 label{font-size:14px;font-weight:600;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s ease,box-shadow .2s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--tq);box-shadow:0 0 0 3px rgba(31,181,176,.18);outline:none}
-.info{display:grid;gap:14px;align-content:start}.info .row{display:flex;gap:14px;align-items:center;background:var(--card);padding:16px 18px;border-radius:16px;text-decoration:none;border:1px solid var(--line);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.info{display:grid;gap:14px;align-content:start}
+.info-intro{background:color-mix(in srgb,var(--tq) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--tq) 35%,var(--line));border-radius:18px;padding:18px 20px}
+.info-intro b{display:block;font-size:16.5px;margin-bottom:4px;color:var(--ink)}
+.info-intro p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
+.info .row{display:flex;gap:14px;align-items:flex-start;background:var(--card);padding:16px 18px;border-radius:16px;text-decoration:none;border:1px solid var(--line);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .info .row:hover{transform:translateY(-2px);border-color:var(--tq);box-shadow:var(--sh)}
+.info .row .rico{font-size:22px;line-height:1.2;flex-shrink:0;margin-top:2px}
+.info .row .rsub{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.45}
 .msg{display:none;padding:14px 16px;border-radius:14px;background:var(--free);color:var(--freeInk);font-size:14px;font-weight:600;align-items:center;gap:12px;border:1.5px solid var(--freeInk)}
 .msg.show{display:flex;animation:msgPop .5s cubic-bezier(.2,1.3,.3,1) both}
 .msg-ico{font-size:24px;display:inline-block;animation:planeFly 1.2s ease-in-out infinite alternate;flex-shrink:0}
@@ -251,7 +284,7 @@ html:not([lang=hu]) .warn{display:flex}
 .mbody{padding:24px 26px 28px;text-align:center}.mbody p{margin:0 0 12px;color:var(--mute)}
 .mail{display:inline-block;margin:0 0 18px;font-weight:700;color:var(--sea);text-decoration:none}
 @keyframes fi{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}}@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w1,.w2,.warn,.modal,.mbox,.mico,.hero .wrap,.m,.msg.show,.msg-ico,.ph-img,#limg,.wx-card{animation:none;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w1,.w2,.w3,.ico-ac,.ico-fire,.warn,.modal,.mbox,.mico,.hero .wrap,.m,.msg.show,.msg-ico,.ph-img,#limg,.wx-card{animation:none!important;transition:none!important}}
 #apts{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .d{font-weight:700}
 .months{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.m{flex:0 1 calc((100% - 40px)/3);min-width:280px}
@@ -294,7 +327,7 @@ html:not([lang=hu]) .warn{display:flex}
 .tbox b.tt{display:block;font-size:17px;margin-bottom:6px}
 .tbox p{margin:0 0 8px;color:var(--ink)}
 .tbox ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:7px;font-size:14.5px}
-.tbox small{color:var(--mute);font-size:13px}
+.tbox small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer;text-align:left;margin-top:14px}
 .chk input{width:22px;height:22px;padding:0;margin-top:1px;flex:0 0 auto;accent-color:var(--tq)}
 .mbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
@@ -314,7 +347,7 @@ html:not([lang=hu]) .warn{display:flex}
 <div class="lang" role="group" aria-label="Language"><button data-l="hu">HU</button><button data-l="en">EN</button><button data-l="de">DE</button></div>
 <button class="burger" aria-label="Menü" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
 <nav onclick="this.classList.remove('open')">
-<a href="#kezdolap">Kezdőlap</a><a href="#apartmanok">Apartmanjaink</a><a href="#galeria">Galéria</a><a href="#naptar">Foglalási naptár</a><a href="#kisokos">„Először járok itt”</a><a class="cta" href="#kapcsolat">Kapcsolat &amp; ajánlatkérés</a>
+<a href="#kezdolap">Kezdőlap</a><a href="#apartmanok">Apartmanjaink</a><a href="#galeria">Galéria</a><a href="#naptar">Foglalási naptár</a><a href="#kisokos">„Először járok itt”</a><a href="#gyik">GYIK</a><a class="cta" href="#kapcsolat">Kapcsolat &amp; ajánlatkérés</a>
 </nav></div></header>
 
 <main>
@@ -440,6 +473,38 @@ html:not([lang=hu]) .warn{display:flex}
 </div>
 </div></section>
 
+<section id="gyik"><div class="wrap">
+<span class="faq-kicker">Jó tudni, mielőtt útnak indulsz</span>
+<h2>Kérdésed van? Segítünk!</h2>
+<p class="lead">Összegyűjtöttük, amit a legtöbben kérdeznek tőlünk foglalás előtt és az utazás során.</p>
+<div class="faq-list">
+<details class="faq-item">
+  <summary>Mikor érkezhetünk, és meddig maradhatunk?</summary>
+  <div class="faq-ans">Az apartmanokat jellemzően 14:00 órától lehet elfoglalni, távozáskor pedig 10:00 óráig kérjük átadni. Ha ettől eltérő időpontban érkeznétek, előzetes egyeztetéssel igyekszünk rugalmasan megoldani.</div>
+</details>
+<details class="faq-item">
+  <summary>Vigyünk ágyneműt vagy törölközőt?</summary>
+  <div class="faq-ans">Ágyneműt minden vendég számára biztosítunk. Törölközőt és strandtörölközőt érdemes hozni, különösen a tengerpartra.</div>
+</details>
+<details class="faq-item">
+  <summary>Van ingyenes parkolási lehetőség?</summary>
+  <div class="faq-ans">Igen, minden apartmanhoz tartozik saját, ingyenes és zárt parkolóhely közvetlenül az udvarban.</div>
+</details>
+<details class="faq-item">
+  <summary>Milyen messze van a tengerpart?</summary>
+  <div class="faq-ans">Mindegyik apartmanunk kényelmes sétatávolságra található a tengerparttól: a Viric apartmanoktól az északi part kb. 150 m, a déli part kb. 250 m, a Miljkovica (Horizont és Harmónia) apartmanoktól pedig kb. 250 m a strand.</div>
+</details>
+<details class="faq-item">
+  <summary>Hogyan tudunk foglalni?</summary>
+  <div class="faq-ans">Válaszd ki a szabad időpontot a Foglalási naptárban, majd töltsd ki lent az ajánlatkérő űrlapot. A kérésed beérkezése után az időpontot előzetesen fenntartjuk, és hamarosan e-mailben küldjük a visszaigazolást és az előleg (kb. 30%) részleteit.</div>
+</details>
+<details class="faq-item">
+  <summary>Mi történik, ha módosítanunk vagy lemondanunk kell?</summary>
+  <div class="faq-ans">Érkezés előtt legalább 3 hónappal a teljes előleg visszajár, 1 és 3 hónap között az előleg fele elvész, 1 hónapon belüli lemondás esetén pedig a teljes előleg elvész. Ha bármilyen váratlan helyzet adódik, keress minket bizalommal, és igyekszünk közösen megoldást találni.</div>
+</details>
+</div>
+</div></section>
+
 <section class="alt" id="kapcsolat"><div class="wrap">
 <h2>Kapcsolat és ajánlatkérés</h2>
 <p class="lead xmas-hide">Add meg az utazás adatait, és hamarosan jelentkezünk.</p>
@@ -472,11 +537,15 @@ html:not([lang=hu]) .warn{display:flex}
 <button class="btn p full" id="subBtn" type="submit">Ajánlatkérés küldése</button>
 </form>
 <div class="info">
-<a class="row" href="tel:+36305354311">📞 <span><b>Telefon</b><br>+36 30 535 4311</span></a>
+<div class="info-intro">
+  <b>💬 Kérdésed van foglalás előtt vagy bármikor máskor?</b>
+  <p>Ha bizonytalan vagy az apartman választásban, az utazásban vagy bármilyen részletben, keress minket bátran az alábbi elérhetőségek bármelyikén – örömmel segítünk!</p>
+</div>
+<a class="row" href="tel:+36305354311"><span class="rico">📞</span><span><b>Telefon</b><br>+36 30 535 4311<span class="rsub">Nyugodtan hívj minket, ha kérdésed van – előzetes időpont-egyeztetés nem szükséges.</span></span></a>
 <div class="warn"><span>⚠️</span><span>A telefonos egyeztetés kizárólag magyar nyelven érhető el. Kérjük, érdeklődjenek emailben – megértésüket köszönjük.</span></div>
-<a class="row" href="mailto:info@hellovir.com">✉️ <span><b>Email</b><br>info@hellovir.com</span></a>
-<a class="row" href="viber://chat?number=%2B36305354311">💬 <span><b>Viber</b><br>Írj nekünk üzenetet</span></a>
-<a class="row" href="https://www.google.com/maps/search/?api=1&query=Vir+Croatia" target="_blank" rel="noopener">📍 <span><b>Vir-sziget, Horvátország</b><br>Megnyitás térképen</span></a>
+<a class="row" href="mailto:info@hellovir.com"><span class="rico">✉️</span><span><b>Email</b><br>info@hellovir.com<span class="rsub">E-mailben 0–24 órában írhatsz nekünk, általában 24 órán belül válaszolunk.</span></span></a>
+<a class="row" href="viber://chat?number=%2B36305354311"><span class="rico">💬</span><span><b>Viber</b><br>Írj nekünk üzenetet<span class="rsub">Gyors kérdésekhez és egyeztetéshez Viberen is elérsz minket.</span></span></a>
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=Vir+Croatia" target="_blank" rel="noopener"><span class="rico">📍</span><span><b>Vir-sziget, Horvátország</b><br>Megnyitás térképen</span></a>
 </div></div>
 </div></section>
 </main>
@@ -545,10 +614,21 @@ requestAnimationFrame(loop);
 const APTS=[
 {id:"viric1",imgs:["viric1.jpg","terasz1_2.jpg","nappali3_2.jpg","nappali1_2.jpg","nappali2_2.jpg","halo2_2.jpg","halo1_2.jpg","furdo1_2.jpg","furdo2_2.jpg"],pos:"center 85%",tab:"Viric 1 (4 fős)",name:"„Viric 1” Apartman",wk:1000,cls:"i1",tag:"4 személyes",desc:"Ideális kisebb családoknak vagy pároknak: 1 hálószoba, nappali kihúzható kanapéval, amerikai konyha, saját terasz.",extra:"Saját terasz",beach:"Két part is közel van: északi part 150 m, déli part 250 m"},
 {id:"viric3",imgs:["viric2.jpg","terasz3.jpg","ház.jpg","nappali1.jpg","nappali4.jpg","nappali2.jpg","nappali3.jpg","halo1.jpg","halo2.jpg","terasz2.jpg","terasz1.jpg","ház3.jpg","ház4.jpg","furdo1.jpg","furdo2.jpg","furdo3.jpg","ajto3.jpg","ajto2.jpg","ajto1.jpg","grill1.jpg"],pos:"center 80%",tab:"Viric 3 (4 fős)",name:"„Viric 3” Apartman",wk:1000,cls:"i2",tag:"4 személyes",desc:"Kényelmes, világos elrendezés 4 fő részére: 2 külön légtér, felszerelt konyha, saját terasz.",extra:"Saját terasz",beach:"Két part is közel van: északi part 150 m, déli part 250 m"},
-{id:"horizont",per4:1,imgs:["miljkovica.jpg","terasz_ho.jpg","etkezo_ho.jpg","konyha_ho.jpg","nappali_ho.jpg","halo3_ho.jpg","halo2_ho.jpg","halo_ho.jpg","halo4_ho.jpg","furdo_ho.jpg"],pos:"center",tab:"Horizont (akár 6–8 fő)",name:"„Horizont” Apartman",wk:1500,cls:"i3",tag:"Akár 6–8 fő",hl:"🌊 A teraszról látszik a tenger",desc:"A Miljkovica apartmanház emeleti apartmanja. 3 hálószoba és nappali, akár 6–8 fő számára.",extra:"Saját udvarrész és privát terasz",beach:"Strand: 250 m, kényelmes séta"},
-{id:"harmonia",per4:1,imgs:["miljkovica.jpg","terasz2_ha.jpg","etkezo_ha.jpg","konyha_ha.jpg","etkezo2_ha.jpg","halo_ha.jpg","halo1_ha.jpg","furdo_ha.jpg","terasz_ha.jpg","grill_ha.jpg"],pos:"center",tab:"Harmónia (akár 4–6 fő)",name:"„Harmónia” Apartman",wk:1500,cls:"i1",tag:"Akár 4–6 fő",desc:"A Miljkovica apartmanház alsó szinti apartmanja. 2 hálószoba és nappali, akár 4–6 fő számára.",extra:"Saját udvarrész és privát terasz",beach:"Strand: 250 m, kényelmes séta"}];
+{id:"horizont",imgs:["miljkovica.jpg","terasz_ho.jpg","etkezo_ho.jpg","konyha_ho.jpg","nappali_ho.jpg","halo3_ho.jpg","halo2_ho.jpg","halo_ho.jpg","halo4_ho.jpg","furdo_ho.jpg"],pos:"center",tab:"Horizont (akár 6–8 fő)",name:"„Horizont” Apartman",wk:1500,cls:"i3",tag:"Akár 6–8 fő",hl:"🌊 A teraszról látszik a tenger",desc:"A Miljkovica apartmanház emeleti apartmanja. 3 hálószoba és nappali, akár 6–8 fő számára.",extra:"Saját udvarrész és privát terasz",beach:"Strand: 250 m, kényelmes séta"},
+{id:"harmonia",imgs:["miljkovica.jpg","terasz2_ha.jpg","etkezo_ha.jpg","konyha_ha.jpg","etkezo2_ha.jpg","halo_ha.jpg","halo1_ha.jpg","furdo_ha.jpg","terasz_ha.jpg","grill_ha.jpg"],pos:"center",tab:"Harmónia (akár 4–6 fő)",name:"„Harmónia” Apartman",wk:1500,cls:"i1",tag:"Akár 4–6 fő",desc:"A Miljkovica apartmanház alsó szinti apartmanja. 2 hálószoba és nappali, akár 4–6 fő számára.",extra:"Saját udvarrész és privát terasz",beach:"Strand: 250 m, kényelmes séta"}];
 const WATER="💧 Vezetékes víz és csatorna";
-const FE=["❄️|Légkondicionáló (klíma)","📶|Ingyenes, gyors Wi-Fi","🚗|Saját, zárt parkolóhely az udvarban","🍳|Teljesen felszerelt konyha (hűtő, főzőlap, mikró, kávéfőző)","🔥|Kerti grillezés","🌿|{x} kerti bútorokkal","🏖️|{b}"];
+const SVG_AC=`<svg class="ico-ac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>`;
+const SVG_WIFI=`<svg class="ico-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="w3" d="M2.5 8.8a14 14 0 0 1 19 0"/><path class="w2" d="M5.8 12.6a9.2 9.2 0 0 1 12.4 0"/><path class="w1" d="M9.2 16.3a4.3 4.3 0 0 1 5.6 0"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor" stroke="none"/></svg>`;
+const SVG_FIRE=`<svg class="ico-fire" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff6b2b" d="M12.2 2.2c.6 3.2-2.6 5.2-2.6 8.3 0 1.3.9 2.3 2 2.5-.4-1.5.7-2.9 2-3.8 1.5 1.7 3.4 3.8 3.4 6.6a5.4 5.4 0 1 1-10.8 0c0-4.3 3.7-7.7 6-13.6z"/><path fill="#ffd166" d="M12 12.5c.8 1.4 2.1 2.4 2.1 4.1a2.3 2.3 0 1 1-4.6 0c0-1.6 1.2-2.8 2.5-4.1z"/></svg>`;
+const FE=[
+{ic:SVG_AC,t:"Légkondicionáló (klíma)"},
+{ic:SVG_WIFI,t:"Ingyenes, gyors Wi-Fi"},
+{ic:"🚗",t:"Saját, zárt parkolóhely az udvarban"},
+{ic:"🍳",t:"Teljesen felszerelt konyha (hűtő, főzőlap, mikró, kávéfőző)"},
+{ic:SVG_FIRE,t:"Kerti grillezés"},
+{ic:"🌿",t:"{x} kerti bútorokkal"},
+{ic:"🏖️",t:"{b}"}
+];
 const API="https://script.google.com/macros/s/AKfycbxil4eqyqBUWEQxDr1XsWxq1iJdHCfg8M1u5L0gIFSfFWclrs4RJSq314zCG4mD5b4F/exec";
 const FG=window.FOGLALAS||{};
 const pTs=x=>{const a=String(x).split("-").map(Number);return new Date(a[0],a[1]-1,a[2]).getTime()};
@@ -575,7 +655,7 @@ function preload(src){if(!src||preCache[src])return;const im=new Image();im.src=
 
 document.getElementById("apts").innerHTML=APTS.map(a=>{
 const m=a.imgs.length>1;
-return`<article class="card"><div class="ph ${a.cls}" data-apt="${a.id}" onclick="openLb('${a.id}')"><img class="ph-img on" id="imga-${a.id}" src="${a.imgs[0]}" alt="${a.name}" style="object-position:${a.pos}" loading="lazy" onerror="this.style.display='none'"><img class="ph-img" id="imgb-${a.id}" src="${a.imgs[0]}" alt="${a.name}" style="object-position:${a.pos}" loading="lazy" onerror="this.style.display='none'">${m?`<button class="snav prev" type="button" onclick="stepImg(event,'${a.id}',-1)" aria-label="Előző kép">‹</button><button class="snav next" type="button" onclick="stepImg(event,'${a.id}',1)" aria-label="Következő kép">›</button><span class="scnt" id="cnt-${a.id}">1 / ${a.imgs.length}</span><div class="sdots" id="dots-${a.id}">${a.imgs.slice(0,5).map((_,i)=>`<i class="sdot${i===0?' on':''}"></i>`).join("")}</div>`:``}<b>${a.tag}</b></div><div class="cb"><h3>${a.name}</h3>${a.hl?`<div class="hl">${a.hl}</div>`:``}<div class="chip">${WATER}</div><p class="desc">${a.desc}</p><div class="price">${a.wk} € <small>${a.per4?"/ 7 éj (4 főig) + idegenforgalmi adó":"/ 7 éj + idegenforgalmi adó"}</small></div><p class="pnote">Az árak tájékoztató jellegűek.</p>${a.per4?`<p style="font-size:13px;font-weight:600">4 főnél több vendég esetén egyedi árat egyeztetünk.</p>`:``}<p style="font-size:13px">Rövidebb vagy hosszabb tartózkodás esetén egyedi árat egyeztetünk.</p><ul class="feat">${FE.map(f=>{const[i,t]=f.split("|");return`<li><span>${i}</span><span>${t.replace("{x}",a.extra).replace("{b}",a.beach)}</span></li>`}).join("")}</ul><button class="btn o" onclick="pick('${a.id}')">Ajánlatkérés</button></div></article>`}).join("");
+return`<article class="card"><div class="ph ${a.cls}" data-apt="${a.id}" onclick="openLb('${a.id}')"><img class="ph-img on" id="imga-${a.id}" src="${a.imgs[0]}" alt="${a.name}" style="object-position:${a.pos}" loading="lazy" onerror="this.style.display='none'"><img class="ph-img" id="imgb-${a.id}" src="${a.imgs[0]}" alt="${a.name}" style="object-position:${a.pos}" loading="lazy" onerror="this.style.display='none'">${m?`<button class="snav prev" type="button" onclick="stepImg(event,'${a.id}',-1)" aria-label="Előző kép">‹</button><button class="snav next" type="button" onclick="stepImg(event,'${a.id}',1)" aria-label="Következő kép">›</button><span class="scnt" id="cnt-${a.id}">1 / ${a.imgs.length}</span><div class="sdots" id="dots-${a.id}">${a.imgs.slice(0,5).map((_,i)=>`<i class="sdot${i===0?' on':''}"></i>`).join("")}</div>`:``}<b>${a.tag}</b></div><div class="cb"><h3>${a.name}</h3>${a.hl?`<div class="hl">${a.hl}</div>`:``}<div class="chip">${WATER}</div><p class="desc">${a.desc}</p><div class="price">${a.wk} € <small>/ 7 éj + idegenforgalmi adó</small></div><p class="pnote">Az árak tájékoztató jellegűek.</p><p style="font-size:13px">Rövidebb vagy hosszabb tartózkodás esetén egyedi árat egyeztetünk.</p><ul class="feat">${FE.map(f=>`<li><span class="fico">${f.ic}</span><span>${f.t.replace("{x}",a.extra).replace("{b}",a.beach)}</span></li>`).join("")}</ul><button class="btn o" onclick="pick('${a.id}')">Ajánlatkérés</button></div></article>`}).join("");
 
 APTS.forEach(a=>{if(a.imgs.length>1){preload(a.imgs[1]);preload(a.imgs[a.imgs.length-1])}});
 
@@ -835,6 +915,7 @@ const D={
 [`Galéria`]:[`Gallery`,`Galerie`],
 [`Foglalási naptár`]:[`Booking calendar`,`Buchungskalender`],
 [`„Először járok itt”`]:[`“First time here”`,`„Zum ersten Mal hier“`],
+[`GYIK`]:[`FAQ`,`FAQ`],
 [`Kapcsolat & ajánlatkérés`]:[`Contact & enquiry`,`Kontakt & Anfrage`],
 [`Kikapcsolódás a napsütötte Vir-szigeten – találd meg a tökéletes apartmant!`]:[`Relax on the sunny island of Vir – find your perfect apartment!`,`Entspannen auf der sonnigen Insel Vir – finden Sie Ihr perfektes Apartment!`],
 [`Modern, teljesen felszerelt apartmanok családoknak és baráti társaságoknak, pár percre a kristálytiszta Adriától.`]:[`Modern, fully equipped apartments for families and groups of friends, just minutes from the crystal-clear Adriatic.`,`Moderne, voll ausgestattete Apartments für Familien und Freundesgruppen, nur wenige Minuten von der kristallklaren Adria entfernt.`],
@@ -854,7 +935,6 @@ const D={
 [`Add meg az utazás adatait, vagy igényelj névre szóló ajándékutalványt, és hamarosan jelentkezünk.`]:[`Enter your travel details or request a personalised gift voucher, and we'll get back to you shortly.`,`Geben Sie Ihre Reisedaten an oder fordern Sie einen persönlichen Geschenkgutschein an – wir melden uns in Kürze.`],
 [`Négy apartman közül választhatsz: két kisebb (Viric 1 és Viric 3 – 1000 € / 7 éjszaka) és két nagyobb a Miljkovica apartmanházban (Horizont és Harmónia – 1500 € / 7 éjszaka). Az alap egy 7 éjszakás turnus, az idegenforgalmi adó külön fizetendő. Rövidebb vagy hosszabb tartózkodás esetén egyedi árat egyeztetünk. Az árak tájékoztató jellegűek.`]:[`Choose from four apartments: two smaller ones (Viric 1 and Viric 3 – 1000 € / 7 nights) and two larger ones in the Miljkovica house (Horizont and Harmónia – 1500 € / 7 nights). The standard stay is a 7-night block; tourist tax is payable in addition. For shorter or longer stays, we agree on an individual price. Prices are for guidance only.`,`Wählen Sie aus vier Apartments: zwei kleinere (Viric 1 und Viric 3 – 1000 € / 7 Nächte) und zwei größere im Haus Miljkovica (Horizont und Harmónia – 1500 € / 7 Nächte). Basis ist ein Aufenthalt von 7 Nächten; die Kurtaxe wird zusätzlich erhoben. Bei kürzerem oder längerem Aufenthalt vereinbaren wir einen individuellen Preis. Alle Preise sind Richtwerte.`],
 [`Az árak tájékoztató jellegűek.`]:[`Prices are for guidance only.`,`Alle Preise sind Richtwerte.`],
-[`/ 7 éj (4 főig) + idegenforgalmi adó`]:[`/ 7 nights (up to 4 guests) + tourist tax`,`/ 7 Nächte (bis 4 Pers.) + Kurtaxe`],
 [`/ 7 éj + idegenforgalmi adó`]:[`/ 7 nights + tourist tax`,`/ 7 Nächte + Kurtaxe`],
 [`Válassz a mappák közül, és nézd meg a helyszínen készült fotókat a környékről.`]:[`Choose from the folders and view photos taken on site around the area.`,`Wählen Sie aus den Ordnern und sehen Sie sich Fotos vor Ort in der Umgebung an.`],
 [`Foglalási naptár – 2027`]:[`Booking calendar – 2027`,`Buchungskalender – 2027`],
@@ -871,7 +951,6 @@ const D={
 [`Kényelmes, világos elrendezés 4 fő részére: 2 külön légtér, felszerelt konyha, saját terasz.`]:[`Comfortable, bright layout for 4 guests: 2 separate living areas, equipped kitchen, private terrace.`,`Bequeme, helle Aufteilung für 4 Personen: 2 getrennte Bereiche, ausgestattete Küche, eigene Terrasse.`],
 [`A Miljkovica apartmanház emeleti apartmanja. 3 hálószoba és nappali, akár 6–8 fő számára.`]:[`The upper-floor apartment of the Miljkovica house. 3 bedrooms and a living room, for up to 6–8 guests.`,`Das Apartment im Obergeschoss des Hauses Miljkovica. 3 Schlafzimmer und Wohnzimmer, für bis zu 6–8 Personen.`],
 [`A Miljkovica apartmanház alsó szinti apartmanja. 2 hálószoba és nappali, akár 4–6 fő számára.`]:[`The lower-floor apartment of the Miljkovica house. 2 bedrooms and a living room, for up to 4–6 guests.`,`Das Apartment im Erdgeschoss des Hauses Miljkovica. 2 Schlafzimmer und Wohnzimmer, für bis zu 4–6 Personen.`],
-[`4 főnél több vendég esetén egyedi árat egyeztetünk.`]:[`For more than 4 guests, we agree on an individual price.`,`Bei mehr als 4 Personen vereinbaren wir einen individuellen Preis.`],
 [`🌊 A teraszról látszik a tenger`]:[`🌊 Sea view from the terrace`,`🌊 Meerblick von der Terrasse`],
 [`💧 Vezetékes víz és csatorna`]:[`💧 Mains water and sewerage`,`💧 Wasser- und Kanalanschluss`],
 [`Rövidebb vagy hosszabb tartózkodás esetén egyedi árat egyeztetünk.`]:[`For shorter or longer stays, we agree on an individual price.`,`Bei kürzerem oder längerem Aufenthalt vereinbaren wir einen individuellen Preis.`],
@@ -922,6 +1001,26 @@ const D={
 [`Plodine, Konzum, Tommy, pékségek, reggeli hal- és gyümölcspiac a szigeten.`]:[`Plodine, Konzum, Tommy, bakeries and a morning fish and fruit market on the island.`,`Plodine, Konzum, Tommy, Bäckereien und ein morgendlicher Fisch- und Obstmarkt auf der Insel.`],
 [`Homokos Királynő strandja és óváros – kb. 15 perc autóval.`]:[`Queen's Beach (sandy) and the old town – about 15 min by car.`,`Sandstrand „Königinnenstrand“ und Altstadt – ca. 15 Min. mit dem Auto.`],
 [`Tengeri orgona és óváros – kb. 30 perc autóval.`]:[`Sea organ and old town – about 30 min by car.`,`Meeresorgel und Altstadt – ca. 30 Min. mit dem Auto.`],
+[`Jó tudni, mielőtt útnak indulsz`]:[`Good to know before you travel`,`Gut zu wissen vor Ihrer Reise`],
+[`Kérdésed van? Segítünk!`]:[`Have a question? We're here to help!`,`Haben Sie Fragen? Wir helfen gern!`],
+[`Összegyűjtöttük, amit a legtöbben kérdeznek tőlünk foglalás előtt és az utazás során.`]:[`We have gathered the most common questions guests ask before booking and during their stay.`,`Wir haben die häufigsten Fragen vor der Buchung und während des Aufenthalts zusammengestellt.`],
+[`Mikor érkezhetünk, és meddig maradhatunk?`]:[`When can we check in and check out?`,`Wann können wir an- und abreisen?`],
+[`Az apartmanokat jellemzően 14:00 órától lehet elfoglalni, távozáskor pedig 10:00 óráig kérjük átadni. Ha ettől eltérő időpontban érkeznétek, előzetes egyeztetéssel igyekszünk rugalmasan megoldani.`]:[`Check-in is typically from 14:00, and check-out is by 10:00. If you plan to arrive at a different time, let us know in advance and we will do our best to be flexible.`,`Der Check-in ist in der Regel ab 14:00 Uhr möglich, der Check-out bis 10:00 Uhr. Bei abweichenden Zeiten versuchen wir nach vorheriger Absprache flexibel zu sein.`],
+[`Vigyünk ágyneműt vagy törölközőt?`]:[`Should we bring bed linen or towels?`,`Müssen wir Bettwäsche oder Handtücher mitbringen?`],
+[`Ágyneműt minden vendég számára biztosítunk. Törölközőt és strandtörölközőt érdemes hozni, különösen a tengerpartra.`]:[`Bed linen is provided for all guests. We recommend bringing your own towels and beach towels.`,`Bettwäsche stellen wir für alle Gäste bereit. Handtücher und Strandtücher sollten Sie bitte selbst mitbringen.`],
+[`Van ingyenes parkolási lehetőség?`]:[`Is free parking available?`,`Gibt es kostenlose Parkmöglichkeiten?`],
+[`Igen, minden apartmanhoz tartozik saját, ingyenes és zárt parkolóhely közvetlenül az udvarban.`]:[`Yes, every apartment includes a private, free, enclosed parking space directly in the courtyard.`,`Ja, zu jedem Apartment gehört ein eigener, kostenloser und geschlossener Parkplatz direkt im Hof.`],
+[`Milyen messze van a tengerpart?`]:[`How far is the beach?`,`Wie weit ist der Strand entfernt?`],
+[`Mindegyik apartmanunk kényelmes sétatávolságra található a tengerparttól: a Viric apartmanoktól az északi part kb. 150 m, a déli part kb. 250 m, a Miljkovica (Horizont és Harmónia) apartmanoktól pedig kb. 250 m a strand.`]:[`All of our apartments are within an easy walk of the sea: from the Viric apartments the north beach is approx. 150 m and the south beach approx. 250 m; from the Miljkovica (Horizont & Harmónia) apartments the beach is approx. 250 m.`,`Alle unsere Apartments liegen nur wenige Gehminuten vom Meer entfernt: von den Viric-Apartments sind es ca. 150 m zum Nordstrand und ca. 250 m zum Südstrand; von den Miljkovica-Apartments (Horizont & Harmónia) ca. 250 m.`],
+[`Hogyan tudunk foglalni?`]:[`How can we book?`,`Wie können wir buchen?`],
+[`Válaszd ki a szabad időpontot a Foglalási naptárban, majd töltsd ki lent az ajánlatkérő űrlapot. A kérésed beérkezése után az időpontot előzetesen fenntartjuk, és hamarosan e-mailben küldjük a visszaigazolást és az előleg (kb. 30%) részleteit.`]:[`Select your available dates in the Booking calendar and fill out the enquiry form below. Once we receive your request, we provisionally hold the dates and email you the confirmation and deposit details (approx. 30%).`,`Wählen Sie freie Termine im Buchungskalender aus und füllen Sie unten das Anfrageformular aus. Nach Eingang halten wir den Termin vorläufig frei und senden Ihnen per E-Mail die Bestätigung und die Anzahlungsdetails (ca. 30 %).`],
+[`Mi történik, ha módosítanunk vagy lemondanunk kell?`]:[`What happens if we need to modify or cancel?`,`Was passiert, wenn wir umbuchen oder stornieren müssen?`],
+[`Érkezés előtt legalább 3 hónappal a teljes előleg visszajár, 1 és 3 hónap között az előleg fele elvész, 1 hónapon belüli lemondás esetén pedig a teljes előleg elvész. Ha bármilyen váratlan helyzet adódik, keress minket bizalommal, és igyekszünk közösen megoldást találni.`]:[`At least 3 months before arrival the full deposit is refunded; between 1 and 3 months half of the deposit is forfeited; within 1 month the full deposit is forfeited. If anything unexpected comes up, please reach out and we will do our best to find a solution together.`,`Mindestens 3 Monate vor Anreise wird die volle Anzahlung erstattet, zwischen 1 und 3 Monaten verfällt die Hälfte, innerhalb von 1 Monat die gesamte Anzahlung. Bei unvorhergesehenen Situationen sprechen Sie uns gerne an – wir suchen gemeinsam eine Lösung.`],
+[`💬 Kérdésed van foglalás előtt vagy bármikor máskor?`]:[`💬 Have a question before booking or anytime else?`,`💬 Fragen vor der Buchung oder jederzeit danach?`],
+[`Ha bizonytalan vagy az apartman választásban, az utazásban vagy bármilyen részletben, keress minket bátran az alábbi elérhetőségek bármelyikén – örömmel segítünk!`]:[`If you're unsure about choosing an apartment, travelling, or any other detail, feel free to contact us via any of the options below – we're happy to help!`,`Wenn Sie Fragen zur Auswahl des Apartments, zur Anreise oder zu Details haben, kontaktieren Sie uns gerne über eine der folgenden Möglichkeiten – wir helfen Ihnen gern!`],
+[`Nyugodtan hívj minket, ha kérdésed van – előzetes időpont-egyeztetés nem szükséges.`]:[`Feel free to call us with any questions – no appointment needed.`,`Rufen Sie uns bei Fragen gerne an – eine Terminvereinbarung ist nicht nötig.`],
+[`E-mailben 0–24 órában írhatsz nekünk, általában 24 órán belül válaszolunk.`]:[`You can email us 24/7 – we usually reply within 24 hours.`,`Per E-Mail erreichen Sie uns rund um die Uhr – wir antworten in der Regel innerhalb von 24 Stunden.`],
+[`Gyors kérdésekhez és egyeztetéshez Viberen is elérsz minket.`]:[`You can also reach us on Viber for quick questions.`,`Für schnelle Fragen erreichen Sie uns auch über Viber.`],
 [`Kapcsolat és ajánlatkérés`]:[`Contact and enquiry`,`Kontakt und Anfrage`],
 [`Név`]:[`Name`,`Name`],[`Email cím`]:[`Email address`,`E-Mail-Adresse`],[`Telefonszám`]:[`Phone number`,`Telefonnummer`],[`Apartman`]:[`Apartment`,`Apartment`],[`Érkezés`]:[`Arrival`,`Anreise`],[`Távozás`]:[`Departure`,`Abreise`],[`Vendégek száma`]:[`Number of guests`,`Anzahl der Gäste`],[`Üzenet`]:[`Message`,`Nachricht`],[`Ajánlatkérés küldése`]:[`Send enquiry`,`Anfrage senden`],
 [`Telefon`]:[`Phone`,`Telefon`],[`Írj nekünk üzenetet`]:[`Send us a message`,`Schreiben Sie uns`],
@@ -955,12 +1054,12 @@ t1:["Lemondás az érkezés előtt legalább 3 hónappal: a teljes előleg vissz
 t2:["Lemondás az érkezés előtt 3 hónapon belül, de 1 hónapnál korábban: az előleg fele elvész.","Cancellation within 3 months but more than 1 month before arrival: half of the deposit is forfeited.","Stornierung innerhalb von 3 Monaten, aber mehr als 1 Monat vor Anreise: die Hälfte der Anzahlung verfällt."],
 t3:["Lemondás az érkezés előtti 1 hónapon belül: a teljes előleg elvész.","Cancellation within 1 month before arrival: the entire deposit is forfeited.","Stornierung innerhalb von 1 Monat vor Anreise: die gesamte Anzahlung verfällt."],
 ref:["visszajár","refunded","erstattet"],lost:["elvész","forfeited","verfällt"],
-note:["Tájékoztató jellegű összefoglaló. A további részleteket emailben egyeztetjük.","For information only. We will agree on further details by email.","Dies ist eine unverbindliche Information. Weitere Einzelheiten besprechen wir per E-Mail."],
+note:["Tájékoztató jellegű összefoglaló, a további részleteket emailben egyeztetjük. A tájékoztatás nem minősül kötelező érvényű ajánlatnak; az árak és feltételek változtatásának jogát a végleges visszaigazolásig fenntartjuk.","For information only; further details will be agreed by email. This summary does not constitute a binding offer; we reserve the right to change prices and terms until final confirmation.","Unverbindliche Übersicht; weitere Einzelheiten vereinbaren wir per E-Mail. Diese Angaben stellen kein verbindliches Angebot dar; Änderungen der Preise und Bedingungen bleiben bis zur endgültigen Bestätigung vorbehalten."],
 mT:["Foglalási feltételek","Booking terms","Buchungsbedingungen"],
 mI:["Kérjük, küldés előtt olvasd el az alábbi feltételeket, és fogadd el őket.","Please read the terms below and accept them before sending.","Bitte lesen Sie vor dem Senden die folgenden Bedingungen und stimmen Sie ihnen zu."],
 mC:["Elolvastam, és elfogadom a fenti előleg- és lemondási feltételeket.","I have read and accept the deposit and cancellation terms above.","Ich habe die oben genannten Anzahlungs- und Stornobedingungen gelesen und akzeptiere sie."],
 no:["Mégsem","Cancel","Abbrechen"],yes:["Elfogadom és elküldöm","Accept and send","Akzeptieren und senden"]};
-function quote(){const f=document.getElementById("f"),a=APTS.find(x=>x.id===f.apt.value),n=Math.round((new Date(f.tav.value)-new Date(f.erk.value))/864e5);if(!(n>0))return null;return{n,total:n%7===0&&!(a.per4&&+f.fo.value>4)?(n/7)*a.wk:null}}
+function quote(){const f=document.getElementById("f"),a=APTS.find(x=>x.id===f.apt.value),n=Math.round((new Date(f.tav.value)-new Date(f.erk.value))/864e5);if(!(n>0))return null;return{n,total:n%7===0?(n/7)*a.wk:null}}
 function renderTerms(){
 const i=li+1,q=quote(),dep=q&&q.total?roundDep(q.total):null,fm=x=>x.toLocaleString(["hu-HU","en-GB","de-DE"][i],{minimumFractionDigits:0,maximumFractionDigits:0});
 const d=TT.dep[i]+(q?(dep!==null?TT.amt[i].replace("{d}",fm(dep)):TT.amtU[i]):"");
@@ -969,8 +1068,7 @@ const L=row("🟢",TT.t1[i],TT.ref,dep)+row("🟠",TT.t2[i],TT.lost,dep/2)+row("
 const set=(id,h)=>{document.getElementById(id).innerHTML=h};
 set("tbT","💶 "+TT.title[i]);set("tbD",d);set("tbL",L);set("tbN",TT.note[i]);
 set("mT",TT.mT[i]);set("mI",TT.mI[i]);set("mD",d);set("mL",L);set("mN",TT.note[i]);set("mC",TT.mC[i]);set("tNo",TT.no[i]);set("tYes",TT.yes[i])}
-const G=[`{n} éjszaka, {g} vendég: 4 főnél több vendég esetén egyedi árat egyeztetünk.`,`{n} nights, {g} guests: for more than 4 guests, we agree on an individual price.`,`{n} Nächte, {g} Gäste: bei mehr als 4 Personen vereinbaren wir einen individuellen Preis.`];
-function est(){renderTerms();const f=document.getElementById(`f`),el=document.getElementById(`est`),a=APTS.find(x=>x.id===f.apt.value),n=Math.round((new Date(f.tav.value)-new Date(f.erk.value))/864e5);if(!(n>0)){el.style.display=`none`;return ``}const e=E[li+1],g=+f.fo.value,many=a.per4&&g>4,txt=many?G[li+1].replace(`{n}`,n).replace(`{g}`,g):(n%7===0?e[0].replace(`{p}`,(n/7)*a.wk):e[1]).replace(`{n}`,n);el.style.display=`block`;el.textContent=txt+` `+e[2];return txt}
+function est(){renderTerms();const f=document.getElementById(`f`),el=document.getElementById(`est`),a=APTS.find(x=>x.id===f.apt.value),n=Math.round((new Date(f.tav.value)-new Date(f.erk.value))/864e5);if(!(n>0)){el.style.display=`none`;return ``}const e=E[li+1],txt=(n%7===0?e[0].replace(`{p}`,(n/7)*a.wk):e[1]).replace(`{n}`,n);el.style.display=`block`;el.textContent=txt+` `+e[2];return txt}
 function apply(){
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
 while(n=w.nextNode()){if(n.parentNode.closest(`script,style,option,#msgTxt,#lcap,.scnt,#selTxt,.tx,#subBtn`))continue;if(n._o===undefined)n._o=n.nodeValue;const t=n._o.trim();n.nodeValue=(li>=0&&D[t])?n._o.replace(t,D[t][li]):n._o}
