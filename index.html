@@ -256,10 +256,53 @@ input:focus,select:focus,textarea:focus{border-color:var(--tq);box-shadow:0 0 0 
 .msg.show{display:flex;animation:msgPop .5s cubic-bezier(.2,1.3,.3,1) both}
 .msg-ico{font-size:24px;display:inline-block;animation:planeFly 1.2s ease-in-out infinite alternate;flex-shrink:0}
 .btn.sending{background:var(--freeInk)!important;color:#fff!important;pointer-events:none}
-.plane-burst{position:fixed;z-index:999;font-size:34px;pointer-events:none;animation:flyAway .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes msgPop{0%{opacity:0;transform:translateY(12px) scale(.95)}60%{transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes planeFly{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-4px) rotate(6deg)}}
-@keyframes flyAway{0%{opacity:1;transform:translate(0,0) scale(.8) rotate(0deg)}100%{opacity:0;transform:translate(120px,-140px) scale(1.5) rotate(18deg)}}
+
+/* ---- Küldési animációk: 1) Normál (Levél -> Papírrepülő) ---- */
+.fly-stage{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;perspective:1100px}
+.fly-wrap{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);will-change:transform,opacity;animation:paperFlight 3.1s cubic-bezier(.28,.08,.24,1) forwards}
+.fly-letter{width:min(86vw,290px);background:linear-gradient(165deg,#fffef9 0%,#f7efe2 100%);color:#16303d;border-radius:16px;padding:18px 20px;border:1.5px solid rgba(31,181,176,.55);box-shadow:0 22px 55px rgba(4,34,52,.32),0 0 0 4px rgba(255,255,255,.55);transform-style:preserve-3d;will-change:transform,clip-path,opacity;animation:letterFold 3.1s cubic-bezier(.4,0,.2,1) forwards}
+.fl-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0b5d8a;padding-bottom:8px;margin-bottom:10px;border-bottom:1.5px dashed rgba(11,93,138,.22)}
+.fl-apt{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;color:#06425f;margin-bottom:4px;line-height:1.2}
+.fl-row{font-size:13px;color:#45606e;font-weight:600;margin-top:3px}
+.fl-tag{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11.5px;font-weight:700;color:#146b55;background:#d9f3ea;padding:3px 10px;border-radius:999px}
+.fly-plane{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;opacity:0;filter:drop-shadow(0 16px 26px rgba(6,42,64,.34));will-change:transform,opacity;animation:planeMorph 3.1s cubic-bezier(.4,0,.2,1) forwards}
+.fly-dot{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;animation:trailFade 1.05s ease-out forwards}
+@keyframes paperFlight{
+  0%{transform:translate(-50%,-50%) translateY(34px) scale(.84);opacity:0}
+  10%{transform:translate(-50%,-50%) translateY(0) scale(1);opacity:1}
+  38%{transform:translate(-50%,-50%) translateY(0) scale(1);opacity:1}
+  56%{transform:translate(-50%,-50%) translate(-24px,16px) rotate(-6deg) scale(.94);opacity:1}
+  70%{transform:translate(-50%,-50%) translate(10vw,-6vh) rotate(-14deg) scale(.88);opacity:1}
+  100%{transform:translate(-50%,-50%) translate(68vw,-56vh) rotate(-24deg) scale(.38);opacity:0}
+}
+@keyframes letterFold{
+  0%,36%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:rotateX(0deg) rotateY(0deg) scale(1);opacity:1}
+  47%{clip-path:polygon(100% 14%,0 26%,18% 72%,92% 86%);transform:rotateX(36deg) rotateY(-14deg) rotateZ(-8deg) scale(.86);opacity:.92}
+  55%{clip-path:polygon(100% 18%,0 50%,46% 62%,58% 95%);transform:rotateX(52deg) rotateY(-22deg) rotateZ(-14deg) scale(.62);opacity:0}
+  100%{clip-path:polygon(100% 18%,0 50%,46% 62%,58% 95%);opacity:0}
+}
+@keyframes planeMorph{
+  0%,45%{opacity:0;transform:scale(.48) rotate(-18deg) rotateX(40deg)}
+  55%{opacity:1;transform:scale(1.04) rotate(-6deg) rotateX(0deg)}
+  64%{opacity:1;transform:scale(1) rotate(-3deg)}
+  100%{opacity:1;transform:scale(1) rotate(2deg)}
+}
+@keyframes trailFade{0%{opacity:.9;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.15)}}
+
+/* ---- Küldési animációk: 2) Karácsonyi (Mikulás szánja + arany csillámpor) ---- */
+.xmas-sleigh-wrap{position:fixed;left:0;top:22%;z-index:9999;width:clamp(220px,34vw,360px);pointer-events:none;filter:drop-shadow(0 8px 22px rgba(255,214,102,.65));will-change:transform,opacity;animation:sleighArc 2.9s cubic-bezier(.24,.6,.32,1) forwards}
+@keyframes sleighArc{
+  0%{transform:translate(-38vw,48px) rotate(-8deg) scale(.78);opacity:0}
+  12%{opacity:1}
+  48%{transform:translate(36vw,-34px) rotate(2deg) scale(1.06);opacity:1}
+  84%{opacity:1}
+  100%{transform:translate(110vw,-90px) rotate(-6deg) scale(.9);opacity:0}
+}
+.xmas-spark{position:fixed;z-index:9998;pointer-events:none;animation:sparkBurst 1.35s cubic-bezier(.16,.84,.44,1) forwards;filter:drop-shadow(0 0 6px rgba(255,215,100,.8))}
+@keyframes sparkBurst{0%{opacity:1;transform:translate(0,0) scale(.5) rotate(0deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.25) rotate(var(--rot))}}
+
 .wip-bar{background:color-mix(in srgb,var(--tq) 14%,var(--sand));border-top:1px solid var(--line);padding:14px 0;font-size:14px;color:var(--ink)}
 .wip-bar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
 .wip-bar a{color:var(--sea);font-weight:700;text-decoration:none}
@@ -284,7 +327,7 @@ html:not([lang=hu]) .warn{display:flex}
 .mbody{padding:24px 26px 28px;text-align:center}.mbody p{margin:0 0 12px;color:var(--mute)}
 .mail{display:inline-block;margin:0 0 18px;font-weight:700;color:var(--sea);text-decoration:none}
 @keyframes fi{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}}@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w1,.w2,.w3,.ico-ac,.ico-fire,.warn,.modal,.mbox,.mico,.hero .wrap,.m,.msg.show,.msg-ico,.ph-img,#limg,.wx-card{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w1,.w2,.w3,.ico-ac,.ico-fire,.warn,.modal,.mbox,.mico,.hero .wrap,.m,.msg.show,.msg-ico,.ph-img,#limg,.wx-card,.fly-wrap,.fly-letter,.fly-plane,.xmas-sleigh-wrap,.xmas-spark{animation:none!important;transition:none!important}}
 #apts{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .d{font-weight:700}
 .months{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.m{flex:0 1 calc((100% - 40px)/3);min-width:280px}
@@ -578,10 +621,10 @@ html:not([lang=hu]) .warn{display:flex}
 
 <script src="foglalasok.js"></script>
 <script>
-/* ---- Karácsonyi időszak (dec. 1. – dec. 31.) + lágy hóesés ---- */
+/* ---- Karácsonyi időszak (dec. 1. – dec. 31., ?xmas=1 / ?xmas=0 előnézettel) + lágy hóesés ---- */
 (function initXmas(){
-const now=new Date(),force=new URLSearchParams(location.search).get("xmas")==="1";
-const isXmas=force||(now.getMonth()===11&&now.getDate()>=1&&now.getDate()<=31);
+const now=new Date(),xm=new URLSearchParams(location.search).get("xmas");
+const isXmas=xm==="1"||(xm!=="0"&&now.getMonth()===11&&now.getDate()>=1&&now.getDate()<=31);
 if(!isXmas)return;
 document.documentElement.classList.add("xmas");
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -638,6 +681,7 @@ setBK(API?{}:FG);
 const MN=["","","","","","Május","Június","Július","Augusztus","Szeptember"],YEAR=2027;
 let cur="viric1",sIdx={viric1:0,viric3:0,horizont:0,harmonia:0},lbApt=null,selA=null,selD=null,selMsg=0,fMode="foglalas";
 const roundDep=total=>Math.round((total*0.30)/10)*10;
+const escHtml=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
 function setFormMode(m){
 fMode=m==="utalvany"?"utalvany":"foglalas";
@@ -854,7 +898,106 @@ document.getElementById("calBtn").onclick=()=>pick(cur);
 document.getElementById("f").onsubmit=e=>{e.preventDefault();if(fMode==="utalvany"){API?sendApi():sendMail()}else{openTerms()}};
 let lastMsg=null;
 function showMsg(arr){lastMsg=arr;const m=document.getElementById("msg"),mt=document.getElementById("msgTxt");mt.textContent=arr[li+1];m.classList.remove("show");void m.offsetWidth;m.classList.add("show")}
-function burst(){const btn=document.getElementById("subBtn"),r=btn.getBoundingClientRect(),fl=document.createElement("div");fl.className="plane-burst";fl.textContent=fMode==="utalvany"?"🎁":"✈️";fl.style.left=(r.left+r.width/2-16)+"px";fl.style.top=(r.top-10)+"px";document.body.appendChild(fl);setTimeout(()=>fl.remove(),950)}
+
+/* ---- Igényes küldési animáció (Karácsonyi szán vs. Levél -> Papírrepülő) ---- */
+const SVG_SLEIGH=`<svg viewBox="0 0 360 110" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="slGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4c2"/><stop offset="55%" stop-color="#f5c542"/><stop offset="100%" stop-color="#d4931d"/></linearGradient>
+    <linearGradient id="slRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e63946"/><stop offset="100%" stop-color="#9e1b24"/></linearGradient>
+  </defs>
+  <!-- Arany csillámcsík -->
+  <path d="M12 72 Q65 86 122 66" stroke="url(#slGold)" stroke-width="2.2" stroke-dasharray="5 7" stroke-linecap="round" opacity=".8"/>
+  <!-- Gyeplő -->
+  <path d="M116 50 Q188 46 286 44" stroke="#ffe599" stroke-width="1.6" fill="none" opacity=".9"/>
+  <path d="M116 54 Q175 62 232 54" stroke="#ffe599" stroke-width="1.3" fill="none" opacity=".75"/>
+  <!-- Szán talpa és teste -->
+  <path d="M22 86 C36 94 110 94 128 84 C138 78 144 68 138 62 C133 58 128 66 132 72" stroke="url(#slGold)" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M46 74 L42 88 M96 74 L100 88" stroke="url(#slGold)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 48 C40 66 48 76 68 76 L114 76 C126 76 130 62 124 52 C110 56 96 58 84 44 C70 54 50 56 32 48 Z" fill="url(#slRed)" stroke="url(#slGold)" stroke-width="2"/>
+  <!-- Ajándékzsák & Mikulás -->
+  <circle cx="55" cy="44" r="13" fill="#b86b35"/>
+  <circle cx="88" cy="40" r="11" fill="url(#slRed)"/>
+  <circle cx="92" cy="27" r="6.5" fill="#ffe0c2"/>
+  <path d="M85 24 C87 16 98 15 102 22 L85 24 Z" fill="#e63946"/>
+  <circle cx="103" cy="22" r="2.6" fill="#fff"/>
+  <path d="M87 30 Q94 37 99 30" fill="#fff"/>
+  <!-- Hátsó rénszarvas -->
+  <g transform="translate(185,36)">
+    <path d="M12 24 C22 18 36 18 46 22 C52 24 56 16 58 10 C60 6 66 6 68 10 C66 14 62 16 58 18 C54 28 48 32 44 36 L52 48 M42 32 L32 48 M18 28 L8 42 M22 28 L20 44" stroke="url(#slGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M58 10 L54 1 M58 10 L64 0 M55 5 L50 4 M61 5 L67 4" stroke="#fff4c2" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Első rénszarvas (Rudolf) -->
+  <g transform="translate(262,24)">
+    <path d="M12 26 C22 19 38 19 48 23 C54 25 58 16 61 10 C63 6 70 6 72 10 C70 14 65 17 60 19 C56 29 50 33 46 37 L55 50 M44 33 L34 50 M18 30 L8 44 M23 30 L21 46" stroke="url(#slGold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M61 10 L57 0 M61 10 L68 -1 M58 5 L52 4 M64 4 L71 3" stroke="#fff4c2" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="73" cy="10" r="3" fill="#ff3b3b"/>
+  </g>
+</svg>`;
+
+const SVG_PLANE=`<svg viewBox="0 0 120 120" width="128" height="128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="plTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e3f3f5"/></linearGradient>
+    <linearGradient id="plMid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b8e4e8"/><stop offset="100%" stop-color="#69b8c7"/></linearGradient>
+    <linearGradient id="plBot" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b5d8a"/><stop offset="100%" stop-color="#1fb5b0"/></linearGradient>
+  </defs>
+  <polygon points="108,16 12,54 46,66" fill="url(#plTop)" stroke="#c7e2e6" stroke-width="1"/>
+  <polygon points="108,16 46,66 56,98" fill="url(#plMid)"/>
+  <polygon points="108,16 56,98 70,75" fill="url(#plBot)" opacity=".85"/>
+  <polygon points="108,16 70,75 104,88" fill="url(#plTop)" stroke="#c7e2e6" stroke-width="1"/>
+</svg>`;
+
+function burst(info){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const btn=document.getElementById("subBtn"),r=btn.getBoundingClientRect();
+  if(document.documentElement.classList.contains("xmas")){
+    const sl=document.createElement("div");
+    sl.className="xmas-sleigh-wrap";
+    sl.innerHTML=SVG_SLEIGH;
+    document.body.appendChild(sl);
+    setTimeout(()=>sl.remove(),3000);
+    const icons=["✨","❄️","⭐","🎁","✨"];
+    for(let i=0;i<18;i++){
+      const sp=document.createElement("div");
+      sp.className="xmas-spark";
+      sp.textContent=icons[i%icons.length];
+      sp.style.fontSize=(14+Math.random()*12)+"px";
+      sp.style.left=(r.left+r.width/2+(Math.random()*120-60))+"px";
+      sp.style.top=(r.top+r.height/2)+"px";
+      sp.style.setProperty("--tx",(Math.random()*280-140)+"px");
+      sp.style.setProperty("--ty",(-70-Math.random()*170)+"px");
+      sp.style.setProperty("--rot",(Math.random()*220-110)+"deg");
+      document.body.appendChild(sp);
+      setTimeout(()=>sp.remove(),1400);
+    }
+    return;
+  }
+  const inf=info||{};
+  const tagTxt=li===0?"Sending request…":(li===1?"Anfrage wird gesendet…":"Küldés folyamatban…");
+  const st=document.createElement("div");
+  st.className="fly-stage";
+  st.innerHTML=`<div class="fly-wrap"><div class="fly-letter"><div class="fl-head"><span>HelloVir Apartments</span><span>✉️</span></div><div class="fl-apt">${escHtml(inf.apt||"HelloVir Apartments")}</div>${inf.dates?`<div class="fl-row">📅 ${escHtml(inf.dates)}</div>`:""}${inf.nev?`<div class="fl-row">👤 ${escHtml(inf.nev)}</div>`:""}<span class="fl-tag">✓ ${tagTxt}</span></div><div class="fly-plane">${SVG_PLANE}</div></div>`;
+  document.body.appendChild(st);
+  setTimeout(()=>{
+    for(let i=0;i<10;i++){
+      setTimeout(()=>{
+        const d=document.createElement("div");
+        d.className="fly-dot";
+        const sz=5+Math.random()*6;
+        d.style.width=sz+"px";d.style.height=sz+"px";
+        d.style.background=i%2?"#1fb5b0":"#ffffff";
+        d.style.boxShadow="0 0 8px rgba(31,181,176,.6)";
+        d.style.left=(window.innerWidth*(0.48+i*0.045))+"px";
+        d.style.top=(window.innerHeight*(0.52-i*0.038))+"px";
+        d.style.setProperty("--tx",(-20-Math.random()*30)+"px");
+        d.style.setProperty("--ty",(12+Math.random()*26)+"px");
+        document.body.appendChild(d);
+        setTimeout(()=>d.remove(),1100);
+      },i*75);
+    }
+  },1650);
+  setTimeout(()=>st.remove(),3200);
+}
+
 const AM={
 snd:["Küldés…","Sending…","Wird gesendet…"],
 ok:["Köszönjük! A kérésedet megkaptuk, az időpontot függőben tartjuk. Hamarosan emailben jelentkezünk az előleg részleteivel.","Thank you! We have received your request and are holding the dates. We will email you shortly with the deposit details.","Vielen Dank! Wir haben Ihre Anfrage erhalten und halten die Termine vorläufig frei. Wir melden uns in Kürze per E-Mail mit den Details zur Anzahlung."],
@@ -866,18 +1009,20 @@ const fm=document.getElementById("f"),f=new FormData(fm),btn=document.getElement
 if(f.get("web"))return;
 showMsg(AM.snd);btn.classList.add("sending");btn.disabled=true;
 const logoUrl=new URL("logo.png",location.href).href;
-let payload;
+let payload,animInfo;
 if(fMode==="utalvany"){
 payload={type:"utalvany",nev:f.get("nev"),email:f.get("email"),tel:f.get("tel"),amount:+f.get("v_eur"),uz:f.get("uz"),lang:lang,logo:logoUrl};
+animInfo={apt:tr("🎁 Ajándékutalvány"),dates:f.get("v_eur")+" €",nev:f.get("nev")};
 }else{
 const q=quote(),a=APTS.find(x=>x.id===f.get("apt"));
 payload={type:"foglalas",apt:a.id,erk:f.get("erk"),tav:f.get("tav"),nev:f.get("nev"),email:f.get("email"),tel:f.get("tel"),fo:+f.get("fo"),uz:f.get("uz"),lang:lang,total:q&&q.total?q.total:null,deposit:q&&q.total?roundDep(q.total):null,logo:logoUrl,elfogadva:true};
+animInfo={apt:tr(a.name),dates:f.get("erk")+" → "+f.get("tav"),nev:f.get("nev")};
 }
 try{
 const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);
 const r=await fetch(API,{method:"POST",body:JSON.stringify(payload),signal:c.signal});clearTimeout(tm);
 const j=await r.json();
-if(j.ok){showMsg(fMode==="utalvany"?AM.vok:AM.ok);burst();fm.reset();if(fMode!=="utalvany"){selA=selD=null;paintSel();renderSel();est();loadBK()}}
+if(j.ok){showMsg(fMode==="utalvany"?AM.vok:AM.ok);burst(animInfo);fm.reset();if(fMode!=="utalvany"){selA=selD=null;paintSel();renderSel();est();loadBK()}}
 else if(j.error==="conflict"){showMsg(AM.conf);loadBK()}
 else if(j.error==="limit")showMsg(AM.lim);
 else throw new Error(j.error||"err")
@@ -885,20 +1030,22 @@ else throw new Error(j.error||"err")
 btn.classList.remove("sending");btn.disabled=false}
 function sendMail(){
 const f=new FormData(document.getElementById("f")),btn=document.getElementById("subBtn");
-let subj,body;
+let subj,body,animInfo;
 if(fMode==="utalvany"){
 subj="Ajándékutalvány igénylés – "+f.get("v_eur")+" €";
 body=`Típus: Ajándékutalvány\nNév: ${f.get("nev")}\nEmail: ${f.get("email")}\nTelefon: ${f.get("tel")}\nKért összeg: ${f.get("v_eur")} €\nVendég nyelve: ${lang.toUpperCase()}\n\n${f.get("uz")}`;
+animInfo={apt:tr("🎁 Ajándékutalvány"),dates:f.get("v_eur")+" €",nev:f.get("nev")};
 }else{
 const a=APTS.find(x=>x.id===f.get("apt")),q=quote();
 const depTxt=q&&q.total?`kb. ${roundDep(q.total)} €`:`a teljes ár kb. 30%-a`;
 subj="Ajánlatkérés – "+a.name;
 body=`Név: ${f.get("nev")}\nEmail: ${f.get("email")}\nTelefon: ${f.get("tel")}\nApartman: ${a.name}\nÉrkezés: ${f.get("erk")}\nTávozás: ${f.get("tav")}\nVendégek: ${f.get("fo")}\nBecsült ár: ${est()}\nVendég nyelve: ${lang.toUpperCase()}\nFeltételek: elfogadva (előleg: ${depTxt}, lemondási feltételek)\n\n${f.get("uz")}`;
+animInfo={apt:tr(a.name),dates:f.get("erk")+" → "+f.get("tav"),nev:f.get("nev")};
 }
-showMsg(MSG);burst();
+showMsg(MSG);burst(animInfo);
 btn.classList.add("sending");
 setTimeout(()=>btn.classList.remove("sending"),1400);
-setTimeout(()=>{location.href="mailto:info@hellovir.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body)},650);
+setTimeout(()=>{location.href="mailto:info@hellovir.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body)},900);
 }
 function openTerms(){renderTerms();document.getElementById("tOk").checked=false;document.getElementById("tYes").disabled=true;document.getElementById("terms").classList.add("show");document.body.style.overflow="hidden";document.getElementById("tOk").focus()}
 function closeTerms(){document.getElementById("terms").classList.remove("show");document.body.style.overflow=""}
